@@ -1,4 +1,9 @@
 # Changelog
+## v0.5.12 - _add Project Naming Convention section to AGENTS.md_
+
+### Added
+- `AGENTS.md`: `Project Naming Convention` subsection (under Collaboration Standards) -- states the `dpx_*` all-lowercase convention (confirmed by `gh repo list dubpixel`, where lowercase is the overwhelming majority), notes that `dpx_newProject.sh`/`dpx-project-indoctrinate` now enforce it automatically on project creation, and points at the new `dpx-fix-caps` skill for fixing an *existing* uppercase/mixed-case project rather than renaming it as a side effect of unrelated work.
+
 ## v0.5.11 - _self-hosted Pages theme, drop mattgraham attribution banner_
 
 ### Added or Changed
