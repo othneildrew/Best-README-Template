@@ -638,6 +638,14 @@ Agents should infer and follow the conventions of the language they're working i
 - Create PR (as described in Section 1)
 - Include verification steps in PR description
 
+### Firmware Flash Alert (personal, optional)
+
+If `~/.claude/scripts/shipping-alert.sh` exists on this machine, run it in the same command
+before every firmware flash: `~/.claude/scripts/shipping-alert.sh; pio run -d firmware -t upload`.
+It plays three soft chimes, a 2 second pause, then a calm "shipping now" (macOS `afplay`). The
+board resets on upload and cuts off whatever the user is testing, so this warns them. It lives
+in the user's home folder and is not copied into projects; if the file is missing, skip it.
+
 ---
 
 ## 9. Collaboration Standards
