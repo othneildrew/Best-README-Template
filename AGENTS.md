@@ -2,6 +2,16 @@
 
 This document provides operational directives for AI coding assistants (GitHub Copilot, Claude Code, Cursor, etc.) working on dubpixel projects. These rules ensure consistent workflow automation, code quality, and documentation maintenance across all repositories.
 
+> **This IS the canonical template.** Every other dpx_* repo's `AGENTS.md` is
+> a stamped copy of this file's generic sections (0 through 10), plus its own
+> customized `PROJECT:` section. If you're adding a new generic/reusable
+> directive — something that should apply across *all* dpx projects, not
+> just the one you're currently in — add it **here**, not to a downstream
+> repo's copy. A generic addition made only to one repo's copy never syncs
+> out to any other project and gets lost/orphaned the next time someone
+> diffs the two. See `dpx-project-indoctrinate` / `dpx_newProject.sh` for how
+> this file gets stamped out.
+
 ---
 
 ## PROJECT: [Project Name]
@@ -338,6 +348,59 @@ if [[ "$1" == "--version" ]] || [[ "$1" == "-v" ]]; then
 fi
 ```
 
+#### Firmware/Microcontroller Projects (REQUIRED)
+
+A firmware project has no `--version` flag to run -- the only "console" that
+exists is whatever the build tool prints while compiling or flashing. That
+output must say the firmware version being built, every time, with no
+separate step required to find out. Without this, a version mismatch (the
+wrong branch/worktree checked out, a stale build cache, which of several
+in-flight feature branches you're actually about to flash) is invisible
+until something is already on the device -- which is exactly backwards for
+hardware, where a bad flash costs more to recover from than a bad `npm
+install`.
+
+**PlatformIO (ESP32/ESP8266/etc.):** add a `pre:` extra script that parses
+the version constant out of its header and prints it, so it fires on both
+`pio run` and `pio run --target upload`:
+
+```python
+#!/usr/bin/env python3
+import os, re
+
+# __file__ is undefined when PlatformIO execs this via SCons -- CWD is the
+# project root (where platformio.ini lives) whenever pio runs this script.
+config_h = os.path.join(os.getcwd(), "include", "config.h")
+try:
+    with open(config_h) as f:
+        match = re.search(r'#define\s+FW_VERSION\s+"([^"]+)"', f.read())
+    fw_version = match.group(1) if match else "UNKNOWN"
+except FileNotFoundError:
+    fw_version = "UNKNOWN"
+
+print(f"\n{'='*60}")
+print(f"Building <project> firmware v{fw_version}")
+print(f"{'='*60}\n")
+```
+
+```ini
+[env:yourboard]
+extra_scripts = pre:print_version.py
+```
+
+**Arduino IDE / other toolchains without a scriptable pre-build hook:** at
+minimum, print the version over serial at boot (`Serial.printf("FW
+%s\n", FW_VERSION)` in `setup()`) so it's visible the moment the device
+comes back up, even though that's one step later than ideal (after flash,
+not during).
+
+**Why this is its own REQUIRED subsection, not just folded into the one
+above:** a firmware project's normal build/flash output is unusually noisy
+(dependency graphs, linker output, flash/RAM usage tables, programmer
+output) and version information drowns in it by default unless something
+deliberately puts it first. This was raised as a real, repeated annoyance
+on a live project before being written down here -- don't rediscover it.
+
 #### Multi-Component Projects
 
 For projects with multiple components (e.g., frontend + backend + Docker):
@@ -661,6 +724,19 @@ Agents should infer and follow the conventions of the language they're working i
 - Provide rollback information when making significant changes
 - Be transparent about limitations or uncertainties
 - Keep responses concise and focused
+
+### Flashing / Uploading to Hardware
+
+- **Always run the flash/upload command in the foreground, full raw output
+  visible, start to finish.** Never pipe it through `tail`/`grep`/`head`,
+  background it, or summarize instead of showing it. The user needs to
+  watch the actual upload happen (port detection, erase, write progress,
+  verify) to trust that it happened and to catch a failure as it occurs --
+  not a cleaned-up report of what you claim happened afterward.
+- Before flashing, check the upload port isn't already held open by a
+  leftover serial monitor from an earlier session; that failure mode is
+  common and easy to rule out first.
+- Never flash without the user explicitly asking for it in that message.
 
 ---
 
