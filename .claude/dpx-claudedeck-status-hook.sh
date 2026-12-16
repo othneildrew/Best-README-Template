@@ -7,7 +7,7 @@
 # ~/.claude/skills/dpx-claudedeck-status/, edit the per-project one instead.
 #
 # Usage: dpx-claudedeck-status-hook.sh <event>
-#   event: sessionstart | pretooluse | notification | stop | sessionend
+#   event: sessionstart | userpromptsubmit | pretooluse | posttooluse | notification | stop | sessionend
 # Hook JSON payload (Claude Code's standard hook stdin) is read for the
 # `notification` event only, to branch on notification_type/subtype.
 
@@ -50,8 +50,12 @@ case "$EVENT" in
     # earlier than the first real tool use would.
     write_status "working"
     ;;
-  pretooluse)
-    # A tool is about to run — the session is actively working.
+  userpromptsubmit|pretooluse|posttooluse)
+    # Prompt submitted / tool about to run / tool finished — the session is
+    # actively working. PostToolUse is a heartbeat: dpx_claudeDeck treats a
+    # "working" file untouched for 15 min as stale (an interrupted or killed
+    # session never fires Stop/SessionEnd — issue #43), so a long turn must
+    # keep refreshing updatedAt.
     write_status "working"
     ;;
   notification)
