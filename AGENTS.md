@@ -741,6 +741,24 @@ hint to stderr. Give sibling folders (firmware and hardware) names that sound di
 - Be transparent about limitations or uncertainties
 - Keep responses concise and focused
 
+### Project Naming Convention
+
+- Every dpx project is named `dpx_*`, all lowercase on disk and on GitHub —
+  confirmed by `gh repo list dubpixel`, where lowercase is the overwhelming
+  majority and UPPERCASE/MixedCase names are rare legacy outliers (mostly
+  from the local project-folder tree predating this being enforced, which
+  never got renamed). Don't take those legacy local folders as evidence
+  that case doesn't matter — it does, going forward.
+- `dpx_newProject.sh` (v0.12.0+) and the `dpx-project-indoctrinate` skill
+  both lowercase a new project's name and add the `dpx_` prefix
+  automatically if it's missing — don't make the user type either by hand.
+- If you encounter an **existing** project whose name is uppercase or
+  mixed-case (or missing the `dpx_` prefix), don't rename it yourself as a
+  side effect of unrelated work — a folder rename alone leaves the GitHub
+  repo name, the git remote URL, and every internal reference it still
+  half-fixed. Point the user at the `dpx-fix-caps` skill to do that
+  properly, as its own separate pass.
+
 ### Flashing / Uploading to Hardware
 
 - **Always run the flash/upload command in the foreground, full raw output
