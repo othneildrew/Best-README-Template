@@ -1,0 +1,52 @@
+<!-- ================================================================================
+HTML - COMPACT DUBPIXEL FOOTER (ONE TINY LINE)
+================================================================================
+The small cousin of the big footer in the dpx-manual-builder skill (icon row + big logo). Use it on tools and
+apps where the page is the product and a big branding block would shout: github, issues, the dubpixel logo
+(links to dubpixel.tv), the tagline and the version, all on one line. First used in dpx_redisguise (v0.10.3).
+================================================================================
+PROJECT: dpx_readme_template
+File: code_templates/web_footer_compact.html
+Purpose: paste-in footer snippet (markup + CSS + 1 line of JS) for single-page tools
+Dependencies: none. A white-on-transparent logo (images/logo.png in this template)
+
+HOW TO USE
+  1. Replace OWNER/REPO with the project's GitHub path.
+  2. Logo: white on transparent, so the CSS inverts it on a light theme. For a one-file page inline it:
+       sips -Z 200 images/logo.png --out /tmp/logo_small.png     (200 px wide, about 5 KB)
+       base64 -i /tmp/logo_small.png | tr -d '\n'                 (paste after "data:image/png;base64,")
+     For a site with files, use src="images/logo.png" and height stays 14px.
+  3. CSS uses the page's own variables when it has them (--dim text, --line rule, --accent hover, --mono font)
+     and falls back to neutral values when it does not.
+  4. Version: show the project's VERSION. The hosted copy cannot read files at run time, so the build step writes it
+     into a data file the page already loads (dpx_redisguise: build_site.py puts "version" in manifest.site.json),
+     then one line of JS fills <span id="foot-ver">. Or hardcode the span's text if the page has no build step.
+
+CHANGE LOG:
+2026-12-02: initial version (from dpx_redisguise v0.10.3)
+================================================================================ -->
+
+<style>
+  /* compact dubpixel footer: one tiny line */
+  .foot { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 26px 0 14px; padding-top: 12px;
+          border-top: 1px solid var(--line, #3333); font: 11px var(--mono, ui-monospace, "SF Mono", Menlo, monospace); color: var(--dim, #8a93a7); }
+  .foot a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+  .foot a:hover { color: var(--accent, #7b8cff); }
+  .foot svg { width: 13px; height: 13px; fill: currentColor; }
+  /* the logo is white: inverted on a light page, as is on a dark one */
+  .foot img { height: 14px; width: auto; filter: invert(1); opacity: .7; } .foot a:hover img { opacity: 1; }
+  @media (prefers-color-scheme: dark) { .foot img { filter: none; } }
+</style>
+
+<footer class="foot">
+  <a href="https://github.com/OWNER/REPO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg> github</a>
+  <a href="https://github.com/OWNER/REPO/issues" target="_blank" rel="noopener">issues</a>
+  <a href="https://www.dubpixel.tv" target="_blank" rel="noopener" title="dubpixel.tv"><img src="images/logo.png" alt="dubpixel"></a>
+  <span>making strange things daily</span>
+  <span id="foot-ver"></span>
+</footer>
+
+<script>
+  // fill the version from whatever data the page already loaded (here: d.version from the manifest); drop this line if hardcoded
+  // document.getElementById('foot-ver').textContent = d.version ? 'v' + d.version : '';
+</script>
