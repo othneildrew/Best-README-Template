@@ -1,4 +1,8 @@
 # Changelog
+## v0.5.12 - _compact one-line dubpixel footer snippet_
+
+### Added or Changed
+- `code_templates/web_footer_compact.html`: the compact dubpixel footer (github, issues, logo, tagline, version on one tiny line) as a paste-in snippet with markup, CSS and notes on inlining the logo and filling the version. First used in dpx_redisguise v0.10.3. The big footer in the `dpx-manual-builder` skill stays for landing pages.
 ## v0.5.11 - _self-hosted Pages theme, drop mattgraham attribution banner_
 
 ### Added or Changed
