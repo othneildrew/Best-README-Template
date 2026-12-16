@@ -701,6 +701,22 @@ Agents should infer and follow the conventions of the language they're working i
 - Create PR (as described in Section 1)
 - Include verification steps in PR description
 
+### Firmware Flash Alert (personal, optional)
+
+If `~/.claude/scripts/shipping-alert.sh` exists on this machine, run it in the same command
+before every firmware flash: `~/.claude/scripts/shipping-alert.sh; pio run -d firmware -t upload`.
+It plays three soft chimes, the short project name once, a 1 second pause, then a calm
+"shipping now" (macOS `afplay`), so the user knows which board is about to flash. The board
+resets on upload and cuts off whatever the user is testing, so this warns them. It lives in the
+user's home folder and is not copied into projects; if the file is missing, skip it.
+
+The name comes from the project folder (git top-level, or `$PWD`). The spoken name is stored once
+in `~/.claude/scripts/shipping-names/<folder-name>.txt`, one short line (1 to 3 words, for example
+`radial two firmware`). For a new project, write that file once yourself; do not call a network
+service from the script. With no file, the script speaks an automatic name (drops `dpx_`/`dpx-`
+and a trailing `_frm`/`_fw`/`_firmware`, turns `_` and `-` into spaces) and prints a one-line
+hint to stderr. Give sibling folders (firmware and hardware) names that sound different.
+
 ---
 
 ## 9. Collaboration Standards

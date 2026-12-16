@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.14 - _firmware flash alert names the project_
+
+### Added or Changed
+- `AGENTS.md`: new "Firmware Flash Alert (personal, optional)" section. The alert plays three chimes, the short project name, a pause, then "shipping now". Documents where the name is stored (`~/.claude/scripts/shipping-names/<folder-name>.txt`), how to add one for a new project, and the automatic fallback name
+
 ## v0.5.13 - _sync firmware/flashing agent guidance_
 
 ### Added
