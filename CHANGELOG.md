@@ -1,4 +1,9 @@
 # Changelog
+## v0.5.12 - _firmware flash alert names the project_
+
+### Added or Changed
+- `AGENTS.md`: new "Firmware Flash Alert (personal, optional)" section. The alert plays three chimes, the short project name, a pause, then "shipping now". Documents where the name is stored (`~/.claude/scripts/shipping-names/<folder-name>.txt`), how to add one for a new project, and the automatic fallback name
+
 ## v0.5.11 - _self-hosted Pages theme, drop mattgraham attribution banner_
 
 ### Added or Changed
