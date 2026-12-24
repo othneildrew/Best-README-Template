@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.16 - _add an ESP32 sound player code template_
+
+### Added
+- `code_templates/esp32_sound_player/`: `beeps_template.h` (a non-blocking `{Hz, ms}` tone player for one speaker or piezo pin, copied from `dpx_cyd_spkrtestr` and generalised) and a `README.md` for agents adding sounds, jingles or songs. It records the rules learned on two projects (one owner of the pin, silence at boot, volume is duty, silent tail per tone, store pitches not audio, by-ear tuning) and points at the worked examples.
+
 ## v0.5.15 - _add Project Naming Convention section to AGENTS.md_
 
 ### Added
