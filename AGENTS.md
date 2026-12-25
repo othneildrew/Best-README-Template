@@ -612,6 +612,14 @@ If you create CONTEXT.md for overflow, add a reference in the PROJECT section at
 - a comprehensive CHANGELOG.md must be kept updated and maintaned when appropriate as per these guidelines
 - you can maintain a small changelog in the header if you wish but main changelog should be in the MD
 
+### Never Choose a License Unprompted
+
+- Never create, copy, change or delete a LICENSE file, and never edit a license section or badge in README or license fields in `package.json` / `pyproject.toml` / `library.json` / `platformio.ini`, unless the owner has named the license in this session
+- Never copy the template's own `LICENSE.txt` (the Unlicense) into a project. It covers the template repos only
+- If a project has no license, or still has the Unlicense inherited from the template, do not "fix" it. Say so and ask, or file an issue
+- When asked to pick, suggest by type and wait for the answer: MIT for software/firmware, CERN-OHL-W v2 for hardware, CC BY-SA 4.0 for docs/renders/media. License texts are in the template repo's `_..source/licenses/`
+- A public repo with no license file is all-rights-reserved: flag it, do not fill it in
+
 ---
 
 ## 6. Documentation Standards
@@ -810,6 +818,7 @@ After completing work:
 - [ ] Update relevant documentation
 - [ ] Create PR with proper format
 - [ ] No credentials committed
+- [ ] No license file added, copied or changed unless the owner named it
 
 ---
 
