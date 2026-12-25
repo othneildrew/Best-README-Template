@@ -1,5 +1,7 @@
 # Changelog
 
+## v0.5.17 - _add never-choose-a-license rule to AGENTS.md_
+
 ## v0.5.16 - _add an ESP32 sound player code template_
 
 ### Added
